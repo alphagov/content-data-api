@@ -2,46 +2,57 @@
 
 Occasionally a member of GOV.UK’s Insights team will ask for data to be manually imported.
 
-There’s [a script](https://github.com/alphagov/content-data-api/blob/main/bin/rerun) that creates a Kubernetes Job to 
-do the rerun in the background. The script runs from your Mac, so ensure you have AWS credentials for the appropriate 
-environment (this is likely to be `production`) and your kubeconfig is set up correctly to access the
-cluster.
+There's a [rake task][rake_task] (`etl:rerun_main_list`) designed for this 
+purpose. It takes a list of dates and should be run in the **production** env via a 
+Kubernetes [Job Request][job_request].
 
 To re-import a single date:
 
 ```
-bin/rerun 2024-08-03
+govuk-cli jobrequest create deployment/content-data-api -- \
+  rake etl:rerun_main_list[2024-08-03]
 ```
 
-Command run in the job: 
+This outputs something like:
 
 ```
-rake etl:rerun_main_list[2024-08-03]
+INFO  Job request created
+┌─────────────────┬──────────────────────────────────────┐
+│ Name            │ jr-content-data-api-1652359885       │
+│ Command         │ rake etl:rerun_main_list[2024-08-03] │
+│ Source Workload │ deployment/content-data-api          │
+└─────────────────┴──────────────────────────────────────┘
+Get your request reviewed by a colleague:
+I need a job request reviewing in production: 
+  govuk-cli jobrequest review -n apps jr-content-data-api-1652359885
 ```
 
 To re-import a set of dates:
 
 ```
-./rerun.rb 2024-08-03,2024-09-05,2025-01-31
+govuk-cli jobrequest create deployment/content-data-api -- \
+  rake etl:rerun_main_list[2024-08-03,2024-09-05,2025-01-31]
 ```
-
-Command run in the Job: 
-
-```
-rake etl:rerun_main_list[2024-08-03,2024-09-05,2025-01-31]
-```
-
-Rake task code: https://github.com/alphagov/content-data-api/blob/main/lib/tasks/etl.rake#L83-L94
 
 ## Monitoring task progress
 
-The `bin/rerun` script will provide a kubernetes command for tailing the rake 
-task's logs, e.g.:
+To view the output of the job, you can include the `--follow` flag when reviewing
+and accepting the job request, e.g.
 
-```sh
-Job adhoc-etl-rerun-48dddc183822142a created.
-Run this command to follow logs:
-  kubectl -n apps logs -f job.batch/adhoc-etl-rerun-48dddc183822142a
+```
+govuk-cli jobrequest review jr-content-data-api-1652359885 --follow
+```
+
+or you can find the pod for your job request:
+
+```
+kubectl -n apps get pods | grep jr-content-data-api-1652359885
+```
+
+and then tail the pod's logs:
+
+```
+kubectl -n apps logs -f jr-content-data-api-1652359885-g7jzf
 ```
 
 You'll be able to monitor the progress of the import job, which takes around
@@ -91,3 +102,9 @@ FROM `govuk-content-data.ga4.GA4 dataform`
 WHERE the_date = "2024-10-29"
 LIMIT 5
 ```
+
+[rake_task]:
+https://github.com/alphagov/content-data-api/blob/main/lib/tasks/etl.rake#L83-L94
+
+[Job_request]:
+https://docs.publishing.service.gov.uk/kubernetes/job-requests/user-guide/#creating-a-jobrequest
