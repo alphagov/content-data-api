@@ -45,6 +45,7 @@ class Etl::Edition::Content::Parsers::NoContent
       redirect
       role
       role_appointment
+      shared_navigation
       smart_answer
       special_route
       substitute
