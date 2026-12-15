@@ -8,9 +8,18 @@ Kubernetes [Job Request][job_request].
 
 To re-import a single date:
 
+bash:
+
 ```
-govuk-cli jobrequest create deployment/content-data-api -- \
-  rake etl:rerun_main_list[2024-08-03]
+govuk-cli jobrequest create deployment/content-data-api --follow -- \
+  rake etl:rerun_main_list[2026-08-03]
+```
+
+zsh:
+
+```
+govuk-cli jobrequest create deployment/content-data-api --follow -- \
+  'rake etl:rerun_main_list[2026-08-03]'
 ```
 
 This outputs something like:
@@ -19,7 +28,7 @@ This outputs something like:
 INFO  Job request created
 ┌─────────────────┬──────────────────────────────────────┐
 │ Name            │ jr-content-data-api-1652359885       │
-│ Command         │ rake etl:rerun_main_list[2024-08-03] │
+│ Command         │ rake etl:rerun_main_list[2026-08-03] │
 │ Source Workload │ deployment/content-data-api          │
 └─────────────────┴──────────────────────────────────────┘
 Get your request reviewed by a colleague:
@@ -29,9 +38,18 @@ I need a job request reviewing in production:
 
 To re-import a set of dates:
 
+bash:
+
 ```
-govuk-cli jobrequest create deployment/content-data-api -- \
-  rake etl:rerun_main_list[2024-08-03,2024-09-05,2025-01-31]
+govuk-cli jobrequest create deployment/content-data-api --follow -- \
+  rake etl:rerun_main_list[2026-01-31,2026-08-03,2026-09-05]
+```
+
+zsh:
+
+```
+govuk-cli jobrequest create deployment/content-data-api --follow -- \
+  'rake etl:rerun_main_list[2026-01-31,2026-08-03,2026-09-05]'
 ```
 
 ## Monitoring task progress
