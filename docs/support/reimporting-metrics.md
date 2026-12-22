@@ -11,15 +11,13 @@ To re-import a single date:
 bash:
 
 ```
-govuk-cli jobrequest create deployment/content-data-api --follow -- \
-  rake etl:rerun_main_list[2026-08-03]
+govuk-cli jobrequest create deployment/content-data-api --follow -- rake etl:rerun_main_list[2026-08-03]
 ```
 
 zsh:
 
 ```
-govuk-cli jobrequest create deployment/content-data-api --follow -- \
-  'rake etl:rerun_main_list[2026-08-03]'
+govuk-cli jobrequest create deployment/content-data-api --follow -- rake 'etl:rerun_main_list[2026-08-03]'
 ```
 
 This outputs something like:
@@ -41,15 +39,13 @@ To re-import a set of dates:
 bash:
 
 ```
-govuk-cli jobrequest create deployment/content-data-api --follow -- \
-  rake etl:rerun_main_list[2026-01-31,2026-08-03,2026-09-05]
+govuk-cli jobrequest create deployment/content-data-api --follow -- rake etl:rerun_main_list[2026-01-31,2026-08-03,2026-09-05]
 ```
 
 zsh:
 
 ```
-govuk-cli jobrequest create deployment/content-data-api --follow -- \
-  'rake etl:rerun_main_list[2026-01-31,2026-08-03,2026-09-05]'
+govuk-cli jobrequest create deployment/content-data-api --follow -- rake 'etl:rerun_main_list[2026-01-31,2026-08-03,2026-09-05]'
 ```
 
 ## Monitoring task progress
